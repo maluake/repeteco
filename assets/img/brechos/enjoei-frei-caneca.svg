@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Loja Frei Caneca — identidade ilustrativa (não é o logo oficial)">
+  <!-- Identidade ILUSTRATIVA e neutra criada para o Repeteco; não reproduz o logo oficial da marca. -->
+  <rect width="400" height="400" rx="200" fill="#FFFFDF"/>
+  <circle cx="200" cy="200" r="176" fill="none" stroke="#340C3D" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>
+  <text x="200" y="215" text-anchor="middle" font-family="'Trebuchet MS', Arial, sans-serif" font-size="120" font-weight="700" fill="#340C3D">FC</text>
+  <text x="200" y="272" text-anchor="middle" font-family="'Trebuchet MS', Arial, sans-serif" font-size="24" letter-spacing="5" fill="#2c6c67">FREI CANECA</text>
+</svg>

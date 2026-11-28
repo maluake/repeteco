@@ -45,3 +45,12 @@ run_file tests/00_supabase_stub.sql
 for f in migrations/*.sql; do run_as_editor "$f"; done
 for t in tests/[1-57]*_test.sql; do run_file "$t"; done  # 60 depende da carga
 echo "== migrations/ ok"
+
+# Carga 4 (catálogo): roda duas vezes sem duplicar e a remoção só tira o que ela criou.
+psql -q -d "$DB" -c "insert into public.brechos (nome, slug, status, origem) values ('Capricho à Toa','capricho-a-toa','approved','cadastro'), ('B.Luxo Vintage','b-luxo-vintage','approved','cadastro'), ('Minha Avó Tinha','minha-avo-tinha','approved','cadastro')"
+psql -q -d "$DB" -c "insert into public.publicacoes (brecho_id, titulo, imagem_url, status) select id, 'Peça real', 'https://x.supabase.co/a.webp', 'publicado' from public.brechos where slug = 'capricho-a-toa'"
+for round in 1 2; do run_as_editor carga/4_catalogo_brechos_y2k.sql; done
+psql -q -v ON_ERROR_STOP=1 -d "$DB" -tc "select count(*) from public.feed_publicacoes where descricao like '%Foto ilustrativa (Unsplash), não do estoque real.'" | grep -q '^ *32$' && echo "== carga 4: 32 peças, sem duplicar"
+psql -q -v ON_ERROR_STOP=1 -d "$DB" -tc "select count(*) from public.brechos_publicos where slug in ('fugaz-vintage','brecho-vertical','enjoei-frei-caneca') and latitude is not null" | grep -q '^ *3$' && echo "== carga 4: 3 brechós públicos no mapa"
+run_as_editor carga/5_remover_catalogo.sql
+psql -q -v ON_ERROR_STOP=1 -d "$DB" -tc "select count(*) filter (where titulo = 'Peça real') || '/' || count(*) filter (where descricao like '%Foto ilustrativa (Unsplash), não do estoque real.') from public.publicacoes" | grep -q '^ *1/0$' && echo "== remoção da carga 4 preserva a peça real"

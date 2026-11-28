@@ -1,5 +1,8 @@
 -- ============================================================
 -- REPETECO — carga 2 de 3: acervo de demonstração
+-- ATENÇÃO (revisão visual, nov/2026): várias fotos desta carga NÃO mostram a
+-- peça do título (ex.: "Casaco de pelo" é um coala, "Brincos" são águas-vivas).
+-- Prefira a carga 4 (4_catalogo_brechos_y2k.sql), com fotos conferidas uma a uma.
 -- Rode DEPOIS da carga 1. Cole ESTE ARQUIVO INTEIRO no SQL Editor e
 -- clique em Run. Pode ser repetido (não duplica).
 --

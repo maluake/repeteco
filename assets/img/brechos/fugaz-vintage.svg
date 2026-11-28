@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Fugaz Vintage — identidade ilustrativa (não é o logo oficial)">
+  <!-- Identidade ILUSTRATIVA criada para o Repeteco; não é o logo oficial da loja. -->
+  <rect width="400" height="400" rx="200" fill="#340C3D"/>
+  <circle cx="200" cy="200" r="172" fill="none" stroke="#E8D44D" stroke-width="4"/>
+  <text x="200" y="196" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-style="italic" fill="#FFFFDF">Fugaz</text>
+  <text x="200" y="252" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="14" fill="#E8D44D">VINTAGE</text>
+</svg>
