@@ -19,26 +19,46 @@
 -- Para remover só o que esta carga criou: supabase/carga/5_remover_catalogo.sql
 -- ============================================================
 
-insert into public.brechos (nome, slug, descricao, cidade, bairro, endereco, endereco_formatado, cep, latitude, longitude, categorias, instagram, site, horario, modalidade, loja_online_url, foto_capa, logo_url, status, origem, user_id)
+insert into public.brechos (nome, slug, descricao, cidade, bairro, endereco, endereco_formatado, cep, latitude, longitude, instagram, site, horario, modalidade, loja_online_url, foto_capa, logo_url, status, origem, user_id)
 select 'Fugaz Vintage', 'fugaz-vintage', 'Garimpo de grife no coração do centro: peças vintage autenticadas dos anos 80 ao início dos 2000, de alfaiataria marcante a bolsas e acessórios de assinatura, dentro da Galeria Metrópole. Também vende pelo e-commerce próprio. Logo, capa e fotos das peças são ilustrativos (não oficiais).', 'São Paulo', 'República', 'Avenida São Luís, 187 (Galeria Metrópole)', 'Galeria Metrópole, Avenida São Luís, 187, República, São Paulo - SP, 01046-001', '01046001', -23.5462385, -46.6424088,
-       '["brechó", "moda vintage", "luxo"]'::jsonb, null, 'https://www.fugazvintage.com.br', null, 'ambos', 'https://www.fugazvintage.com.br',
+       null, 'https://www.fugazvintage.com.br', null, 'ambos', 'https://www.fugazvintage.com.br',
        'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1600&q=80', '/assets/img/brechos/fugaz-vintage.svg', 'approved', 'curadoria', null
 where not exists (select 1 from public.brechos where slug = 'fugaz-vintage');
 update public.brechos set horarios = '[null, {"abre": "11:00", "fecha": "19:00"}, {"abre": "11:00", "fecha": "19:00"}, {"abre": "11:00", "fecha": "19:00"}, {"abre": "11:00", "fecha": "19:00"}, {"abre": "11:00", "fecha": "19:00"}, {"abre": "11:00", "fecha": "19:00"}]'::jsonb where slug = 'fugaz-vintage' and horarios is null;
 
-insert into public.brechos (nome, slug, descricao, cidade, bairro, endereco, endereco_formatado, cep, latitude, longitude, categorias, instagram, site, horario, modalidade, loja_online_url, foto_capa, logo_url, status, origem, user_id)
+insert into public.brechos (nome, slug, descricao, cidade, bairro, endereco, endereco_formatado, cep, latitude, longitude, instagram, site, horario, modalidade, loja_online_url, foto_capa, logo_url, status, origem, user_id)
 select 'Brechó Vertical', 'brecho-vertical', 'Um prédio inteiro de garimpo perto da Galeria do Rock: seis andares de brechós independentes, cada um com sua curadoria — streetwear, camisetas de banda, jeans largos, tênis e achados dos anos 90 e 2000. Logo, capa e fotos das peças são ilustrativos (não oficiais).', 'São Paulo', 'República', 'Rua Dom José de Barros, 337 (Edifício Santa Victoria)', 'Rua Dom José de Barros, 337, República, São Paulo - SP, 01038-100', '01038100', -23.543207, -46.6392775,
-       '["brechó", "moda vintage", "calçados"]'::jsonb, null, null, 'O horário pode variar de loja para loja dentro do prédio.', 'fisica', null,
+       null, null, 'O horário pode variar de loja para loja dentro do prédio.', 'fisica', null,
        'https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=1600&q=80', '/assets/img/brechos/brecho-vertical.svg', 'approved', 'curadoria', null
 where not exists (select 1 from public.brechos where slug = 'brecho-vertical');
 update public.brechos set horarios = '[null, {"abre": "11:00", "fecha": "19:00"}, {"abre": "11:00", "fecha": "19:00"}, {"abre": "11:00", "fecha": "19:00"}, {"abre": "11:00", "fecha": "19:00"}, {"abre": "11:00", "fecha": "19:00"}, {"abre": "11:00", "fecha": "19:00"}]'::jsonb where slug = 'brecho-vertical' and horarios is null;
 
-insert into public.brechos (nome, slug, descricao, cidade, bairro, endereco, endereco_formatado, cep, latitude, longitude, categorias, instagram, site, horario, modalidade, loja_online_url, foto_capa, logo_url, status, origem, user_id)
+insert into public.brechos (nome, slug, descricao, cidade, bairro, endereco, endereco_formatado, cep, latitude, longitude, instagram, site, horario, modalidade, loja_online_url, foto_capa, logo_url, status, origem, user_id)
 select 'Enjoei — Loja Frei Caneca', 'enjoei-frei-caneca', 'Loja física do brechó online Enjoei na Frei Caneca, a primeira da rede com araras femininas e masculinas: marcas desejo, tênis, jaquetas e achados com curadoria. Aceita peças para avaliação com agendamento pelo site. Logo, capa e fotos das peças são ilustrativos (não oficiais).', 'São Paulo', 'Consolação', 'Rua Frei Caneca, 645 (loja 02)', 'Rua Frei Caneca, 645, loja 02, Consolação, São Paulo - SP, 01305-100', '01305100', -23.5539274, -46.6533402,
-       '["brechó", "calçados", "luxo"]'::jsonb, 'enjoei_freicaneca', 'https://www.enjoei.com.br', 'Para vender peças, agende a avaliação pelo site.', 'ambos', 'https://www.enjoei.com.br',
+       'enjoei_freicaneca', 'https://www.enjoei.com.br', 'Para vender peças, agende a avaliação pelo site.', 'ambos', 'https://www.enjoei.com.br',
        'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=1600&q=80', '/assets/img/brechos/enjoei-frei-caneca.svg', 'approved', 'curadoria', null
 where not exists (select 1 from public.brechos where slug = 'enjoei-frei-caneca');
 update public.brechos set horarios = '[null, {"abre": "10:30", "fecha": "19:30"}, {"abre": "10:30", "fecha": "19:30"}, {"abre": "10:30", "fecha": "19:30"}, {"abre": "10:30", "fecha": "19:30"}, {"abre": "10:30", "fecha": "19:30"}, {"abre": "10:30", "fecha": "18:00"}]'::jsonb where slug = 'enjoei-frei-caneca' and horarios is null;
+
+-- Categorias: a coluna é jsonb nas migrações do projeto, mas pode ser text[] em bancos
+-- montados de outro jeito; o bloco abaixo confere o tipo e grava no formato certo.
+do $cat$
+declare
+  v_tipo text := (select data_type from information_schema.columns where table_schema = 'public' and table_name = 'brechos' and column_name = 'categorias');
+  r record;
+begin
+  for r in select * from (values
+    ('fugaz-vintage', '["brechó", "moda vintage", "luxo"]'),
+    ('brecho-vertical', '["brechó", "moda vintage", "calçados"]'),
+    ('enjoei-frei-caneca', '["brechó", "calçados", "luxo"]')
+  ) as c(slug, cats) loop
+    if v_tipo = 'ARRAY' then
+      update public.brechos set categorias = array(select jsonb_array_elements_text(r.cats::jsonb)) where slug = r.slug and (categorias is null or cardinality(categorias) = 0);
+    else
+      execute 'update public.brechos set categorias = $1::jsonb where slug = $2 and (categorias is null or categorias = ''[]''::jsonb)' using r.cats, r.slug;
+    end if;
+  end loop;
+end $cat$;
 
 insert into public.publicacoes (brecho_id, titulo, descricao, imagem_url, thumb_url, imagens, alt_text, tipo, tamanho, preco, preco_original, condicao, estilo, genero, disponivel, status, created_at)
 select b.id, t.titulo, t.descricao, t.imagem_url, t.thumb_url, t.imagens::jsonb, t.alt_text, t.tipo, t.tamanho, t.preco, t.preco_original, t.condicao, t.estilo, t.genero,
