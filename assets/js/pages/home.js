@@ -133,7 +133,7 @@
     const [feed, shops, stories, events] = await Promise.all([
       R.sb.from("feed_publicacoes").select("*").order("created_at", { ascending: false }).limit(3),
       R.sb.from("brechos_publicos").select("id, slug, nome, bairro, cidade, foto_capa, logo_url, total_publicacoes, created_at").order("created_at", { ascending: false }).limit(500),
-      R.sb.from("artigos").select("slug, titulo, subtitulo, capa_url, categoria, autor_nome, publicado_em").eq("status", "publicado").order("publicado_em", { ascending: false }).limit(3),
+      R.sb.from("artigos").select("slug, titulo, subtitulo, capa_url, categoria, autor_nome, publicado_em").eq("status", "publicado").order("publicado_em", { ascending: false }).limit(4),
       R.sb.from("eventos").select("*").eq("status", "publicado").gte("data_inicio", new Date(Date.now() - 86400000).toISOString()).order("data_inicio", { ascending: true }).limit(2)
     ]);
     renderLatest(feed);

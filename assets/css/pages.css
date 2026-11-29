@@ -231,6 +231,9 @@ html.a11y-contrast .act-like[aria-pressed="true"] { color: #000; border-color: #
 .story-sub { color: var(--ink-soft); }
 .story-meta { font-size: .82rem; color: var(--muted); }
 @media (max-width: 44rem) { .story-grid.with-lead .story-lead { grid-template-columns: 1fr; } }
+/* Home: 4 matérias lado a lado no computador; no celular (1 coluna) mostra só 3. */
+@media (min-width: 64rem) { #homeStories { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 37rem) { #homeStories > :nth-child(n+4) { display: none; } }
 
 /* ==========================================================
    HOME — fiel ao layout original
