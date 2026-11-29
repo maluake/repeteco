@@ -144,42 +144,68 @@ html.a11y-contrast .act-like[aria-pressed="true"] { color: #000; border-color: #
 .sk-line { display: block; height: .8rem; width: 60%; border-radius: var(--pill); }
 .load-more { display: flex; justify-content: center; padding-top: 2rem; }
 
-/* ---------- mosaico do feed ---------- */
-.mosaic {
+/* ---------- feed estilo Pinterest (masonry) ----------
+   Cada cartão ocupa N linhas de 4px conforme a altura real (feed.js),
+   então as fotos aparecem inteiras, em proporções variadas. */
+.pins {
+  --pin-gap: clamp(.6rem, 1.6vw, 1.1rem);
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-auto-rows: clamp(7rem, 13vw, 11rem);
-  grid-auto-flow: dense;
-  gap: .4rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 4px;
+  column-gap: var(--pin-gap);
+  align-items: start;
 }
-.mosaic-item { position: relative; min-width: 0; border-radius: var(--r-sm); overflow: hidden; background: var(--teal); }
-.mosaic-item.m-big { grid-column: span 2; grid-row: span 2; }
-.mosaic-item.m-wide { grid-column: span 2; }
-.mosaic-item.m-tall { grid-row: span 2; }
-.mosaic-link { display: block; width: 100%; height: 100%; color: var(--cream); text-decoration: none; }
-.mosaic-link img, .mosaic-link .img-fallback { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
-.mosaic-link:hover img { transform: scale(1.04); }
-.mosaic-item.is-sold img { filter: grayscale(.8); }
-.mosaic-caption {
-  position: absolute;
-  inset: auto 0 0 0;
-  display: grid;
-  gap: .05rem;
-  padding: 2.2rem .75rem .6rem;
-  background: linear-gradient(to top, rgba(52, 12, 61, .9), transparent);
-  font-size: .8rem;
-  opacity: 0;
-  transition: opacity .2s;
+@media (max-width: 90rem) { .pins { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 64rem) { .pins { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .pins { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pin { min-width: 0; }
+.pin-wide { grid-column: 1 / -1; grid-row-end: span 80; }
+.pin-media {
+  position: relative;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--teal-soft);
+  min-height: 9rem;
+  box-shadow: 0 1px 0 rgba(52, 12, 61, .06);
 }
-.mosaic-caption strong { font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mosaic-item:hover .mosaic-caption, .mosaic-item:focus-within .mosaic-caption { opacity: 1; }
-@media (hover: none) { .mosaic-caption { opacity: 1; } }
-.mosaic-actions { position: absolute; top: .4rem; right: .4rem; display: flex; gap: .25rem; }
-@media (max-width: 60rem) { .mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 36rem) {
-  .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 10rem; }
-  .mosaic-item.m-big { grid-column: span 2; }
+.pin.is-loaded .pin-media { min-height: 0; }
+.pin-media > a { display: block; min-height: inherit; }
+.pin-media img, .pin-media .img-fallback { display: block; width: 100%; height: auto; transition: transform .6s var(--ease), filter .3s; }
+.pin-media .img-fallback { aspect-ratio: 4 / 5; }
+.pin-media:hover img { transform: scale(1.035); }
+.pin.is-sold .pin-media img { filter: grayscale(.85); opacity: .78; }
+.pin-badges { position: absolute; top: .5rem; left: .5rem; display: flex; flex-wrap: wrap; gap: .3rem; pointer-events: none; }
+.pin-badges .promo-flag, .pin-badges .sold-flag, .pin-badges .multi-flag { position: static; }
+.pin-actions {
+  position: absolute; top: .45rem; right: .45rem; display: flex; gap: .3rem;
+  opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s;
 }
+.pin-media:hover .pin-actions, .pin-media:focus-within .pin-actions,
+.pin-actions [aria-pressed="true"] { opacity: 1; transform: none; }
+.pin-media:has([aria-pressed="true"]) .pin-actions { opacity: 1; transform: none; }
+@media (hover: none) { .pin-actions { opacity: 1; transform: none; } }
+.pin-body { display: grid; gap: .1rem; padding: .55rem .2rem 0; }
+.pin-body h3 { font-size: .95rem; font-weight: 700; line-height: 1.3; }
+.pin-body h3 a { text-decoration: none; padding-block: .2rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pin-body h3 a:hover { text-decoration: underline; }
+.pin-meta { font-size: .86rem; color: var(--ink); }
+.pin-meta .price-promo { color: var(--danger-ink); }
+.pin-shop {
+  justify-self: start; max-width: 100%;
+  font-size: .8rem; color: var(--teal-ink); font-weight: 700; text-decoration: none;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-block: .15rem;
+}
+.pin-shop::before { content: "◆ "; font-size: .6rem; vertical-align: .12em; color: var(--plum); opacity: .55; }
+.pin-shop:hover { text-decoration: underline; }
+.pin-skel .skeleton { border-radius: var(--r); }
+.pin-skel .sk-line { display: block; margin-top: .6rem; width: 70%; height: .8rem; }
+.feed-sentinel { height: 1px; }
+.load-more { display: flex; justify-content: center; padding-top: 1.5rem; }
+.feed-end {
+  margin: 2rem auto 0; max-width: 34rem; text-align: center; display: grid; gap: .5rem; justify-items: center;
+  padding: 1.5rem 1.25rem; border-radius: var(--r-lg); background: var(--yellow-soft); border: 1px dashed var(--line-strong);
+}
+@media (prefers-reduced-motion: reduce) { .pin-media img, .pin-actions { transition: none; } .pin-media:hover img { transform: none; } }
 
 /* ---------- editorial ---------- */
 .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; }
@@ -209,13 +235,34 @@ html.a11y-contrast .act-like[aria-pressed="true"] { color: #000; border-color: #
 /* ==========================================================
    HOME — fiel ao layout original
    ========================================================== */
-.home-hero { position: relative; height: clamp(15rem, 36vw, 27rem); background: var(--purple); overflow: hidden; }
-.home-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
-.home-search { padding: 1.75rem var(--gutter) 0; }
+/* Banner com o nome do site. A arte (1600×458) aparece sempre inteira:
+   a altura acompanha a largura, mas fica limitada a ~1/3 da altura da tela
+   para o banner, a busca e o carrossel caberem juntos na primeira visão.
+   Em telas mais largas que altas entra a versão "larga" da arte
+   (scripts/estender-banner.py), que continua o desenho nas laterais; o
+   recorte (cover) só come dessas laterais, nunca do nome. */
+.home-hero {
+  position: relative;
+  width: 100%;
+  height: min(calc(100vw / 3.4934), 33vh, 34rem);
+  height: min(calc(100vw / 3.4934), 33svh, 34rem);
+  background: var(--purple);
+  overflow: hidden;
+}
+.home-hero picture { display: contents; }
+.home-hero img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.home-search { padding: clamp(.9rem, 2.5vh, 1.75rem) var(--gutter) 0; }
 
-.carousel-section { padding-top: 1.75rem; }
+.carousel-section { padding-top: clamp(.9rem, 2.5vh, 1.75rem); }
 .carousel-label { font-family: var(--font-ui); font-size: .95rem; font-weight: 700; margin-bottom: .6rem; }
-.carousel-wrap { position: relative; }
+.carousel-wrap {
+  position: relative;
+  /* Altura do carrossel acompanha a altura da tela (cabe na primeira visão)
+     e a largura do card central mantém a proporção do card. */
+  --h: clamp(10rem, min(24vw, 30vh), 16rem);
+  --h: clamp(10rem, min(24vw, 30svh), 16rem);
+  --w: min(58%, 46rem, calc(var(--h) * 2.875));
+}
 .carousel {
   display: flex;
   gap: .9rem;
@@ -268,13 +315,13 @@ html.a11y-contrast .act-like[aria-pressed="true"] { color: #000; border-color: #
 
 /* Destaques empilhados: card ativo no centro, vizinhos atrás e menores */
 .carousel-stack {
-  --w: min(58%, 46rem);   /* largura do card central */
+  /* --w (largura do card central) e --h (altura) vêm de .carousel-wrap */
   --step: 18%;            /* deslocamento lateral por posição (da largura do card) */
   --shrink: .12;          /* redução de escala por posição */
   position: relative;
   display: block;
   overflow: hidden;
-  height: clamp(11rem, 24vw, 16rem);
+  height: var(--h);
   padding: 0;
   touch-action: pan-y;
   isolation: isolate;
@@ -306,8 +353,8 @@ html.a11y-contrast .act-like[aria-pressed="true"] { color: #000; border-color: #
 .carousel-stack .carousel-card.is-hidden { opacity: 0; visibility: hidden; }
 .carousel-stack .carousel-card img { -webkit-user-drag: none; pointer-events: none; }
 .carousel-stack:focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; border-radius: var(--r); }
-.carousel-section .carousel-wrap:has(.carousel-stack) .carousel-btn.prev { left: max(.3rem, calc((100% - min(58%, 46rem)) / 2 - 1.375rem)); }
-.carousel-section .carousel-wrap:has(.carousel-stack) .carousel-btn.next { right: max(.3rem, calc((100% - min(58%, 46rem)) / 2 - 1.375rem)); }
+.carousel-section .carousel-wrap:has(.carousel-stack) .carousel-btn.prev { left: max(.3rem, calc((100% - var(--w)) / 2 - 1.375rem)); }
+.carousel-section .carousel-wrap:has(.carousel-stack) .carousel-btn.next { right: max(.3rem, calc((100% - var(--w)) / 2 - 1.375rem)); }
 .carousel-section.single .carousel-btn,
 .carousel-section.single .carousel-dots { display: none; }
 
@@ -335,7 +382,8 @@ html.a11y-contrast .act-like[aria-pressed="true"] { color: #000; border-color: #
 .carousel-dots button[aria-current="true"]::before { opacity: 1; transform: scale(1.3); }
 
 @media (max-width: 40rem) {
-  .carousel-stack { --w: 78%; --step: 17%; --shrink: .14; height: clamp(11rem, 52vw, 14rem); }
+  .carousel-section .carousel-wrap { --w: 78%; --h: clamp(11rem, 52vw, 14rem); }
+  .carousel-stack { --step: 17%; --shrink: .14; }
   .carousel-stack .carousel-card.is-far { opacity: 0; visibility: hidden; }
   .carousel-section .carousel-wrap:has(.carousel-stack) .carousel-btn.prev { left: .3rem; }
   .carousel-section .carousel-wrap:has(.carousel-stack) .carousel-btn.next { right: .3rem; }

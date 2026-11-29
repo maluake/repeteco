@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Garimpo Lado B — logo do perfil de demonstração">
+  <!-- Logo do perfil de DEMONSTRAÇÃO "Garimpo Lado B" (brechó fictício do Repeteco). -->
+  <rect width="400" height="400" rx="200" fill="#340C3D"/>
+  <circle cx="200" cy="168" r="92" fill="#1a0620"/>
+  <circle cx="200" cy="168" r="70" fill="none" stroke="#4E3557" stroke-width="2"/>
+  <circle cx="200" cy="168" r="52" fill="none" stroke="#4E3557" stroke-width="2"/>
+  <circle cx="200" cy="168" r="30" fill="#E8D44D"/>
+  <text x="200" y="182" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="40" fill="#340C3D">B</text>
+  <text x="200" y="312" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#FFFFDF">garimpo</text>
+  <text x="200" y="350" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="8" fill="#A0CAC6">LADO B</text>
+</svg>

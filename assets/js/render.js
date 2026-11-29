@@ -56,21 +56,24 @@
       </article>`;
   }
 
-  // Bloco do mosaico do feed: a imagem é a protagonista. Blocos grandes
-  // usam a foto principal; os pequenos, a miniatura (mais leve).
-  const MOSAIC = ["m-big", "", "", "m-wide", "", "m-tall", "", "", "m-wide", "", "m-big", "", "m-tall", "", ""];
-  function mosaic(p, i, { eager = false } = {}) {
-    const shape = MOSAIC[i % MOSAIC.length];
-    const src = shape ? p.imagem_url : (p.thumb_url || p.imagem_url);
-    const price = p.preco !== null && p.preco !== undefined ? (desconto(p) ? `${R.fmt.price(p.preco)} (−${desconto(p)}%)` : R.fmt.price(p.preco)) : "";
+  // Cartão do feed no estilo Pinterest: a foto aparece inteira, na proporção
+  // original, e o texto fica embaixo (nome, preço/tamanho e brechó).
+  function pin(p, { eager = false } = {}) {
+    const size = p.tamanho ? (R.medidaDoTipo(p.tipo) === "calcado" ? `nº ${p.tamanho}` : (p.tamanho === "Único" ? "tam. único" : `tam. ${p.tamanho}`)) : "";
+    const price = p.preco !== null && p.preco !== undefined ? priceHtml(p) : "";
+    const src = p.thumb_url || p.imagem_url;
     return `
-      <article class="mosaic-item ${shape}${p.disponivel === false ? " is-sold" : ""}">
-        <a class="mosaic-link" href="${pecaHref(p.id)}">
-          ${R.img(src, altDe(p), { eager })}
-          <span class="mosaic-caption"><strong>${R.esc(p.titulo)}</strong>${R.esc([p.brecho_nome, price].filter(Boolean).join(" · "))}</span>
-        </a>
-        <div class="mosaic-badges">${badges(p)}</div>
-        <div class="mosaic-actions">${R.actionButtons("p", p.id, { title: p.titulo, variant: "on-image" })}</div>
+      <article class="pin${p.disponivel === false ? " is-sold" : ""}" data-pin="${R.esc(p.id)}">
+        <div class="pin-media">
+          <a href="${pecaHref(p.id)}" tabindex="-1" aria-hidden="true">${R.img(src, altDe(p), { eager, sizes: "(max-width: 40rem) 50vw, (max-width: 64rem) 33vw, (max-width: 90rem) 25vw, 20vw" })}</a>
+          <div class="pin-badges">${badges(p)}</div>
+          <div class="pin-actions">${R.actionButtons("p", p.id, { title: p.titulo, variant: "on-image" })}</div>
+        </div>
+        <div class="pin-body">
+          <h3><a href="${pecaHref(p.id)}">${R.esc(p.titulo)}</a></h3>
+          ${price || size ? `<p class="pin-meta">${price}${price && size ? " · " : ""}${R.esc(size)}</p>` : ""}
+          ${p.brecho_nome ? `<a class="pin-shop" href="${brechoHref(p)}">${R.esc(p.brecho_nome)}</a>` : ""}
+        </div>
       </article>`;
   }
 
@@ -143,8 +146,10 @@
   function skeletonTiles(n = 8) {
     return Array.from({ length: n }, () => '<div class="piece-card" aria-hidden="true"><div class="piece-card-media skeleton"></div><div class="piece-card-body"><span class="skeleton sk-line"></span></div></div>').join("");
   }
-  function skeletonMosaic(n = 10) {
-    return Array.from({ length: n }, (_, i) => `<div class="mosaic-item ${MOSAIC[i % MOSAIC.length]} skeleton" aria-hidden="true"></div>`).join("");
+  // Esqueletos do feed com alturas variadas, enquanto as peças carregam.
+  function skeletonPins(n = 8) {
+    const h = [16, 12, 20, 14, 18, 11, 15, 19];
+    return Array.from({ length: n }, (_, i) => `<div class="pin pin-skel" aria-hidden="true"><div class="skeleton" style="height:${h[i % h.length]}rem"></div><span class="skeleton sk-line"></span></div>`).join("");
   }
 
   // Texto editorial → HTML seguro. Suporta: ## / ### títulos, > citação,
@@ -170,5 +175,5 @@
     }).join("\n");
   }
 
-  R.render = { shopPlaceholder, fotos, priceHtml, desconto, tile, mosaic, brechoRow, eventCard, eventoHref, articleCard, state, skeletonTiles, skeletonMosaic, articleHtml };
+  R.render = { shopPlaceholder, fotos, priceHtml, desconto, tile, pin, brechoRow, eventCard, eventoHref, articleCard, state, skeletonTiles, skeletonPins, articleHtml };
 })();

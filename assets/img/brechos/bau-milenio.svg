@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Baú Milênio — logo do perfil de demonstração">
+  <!-- Logo do perfil de DEMONSTRAÇÃO "Baú Milênio" (brechó fictício do Repeteco). -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C6E0"/><stop offset="1" stop-color="#B6D6DA"/></linearGradient></defs>
+  <rect width="400" height="400" rx="200" fill="url(#g)"/>
+  <path d="M200 70 l14 34 l36 2 l-28 22 l10 35 l-32 -20 l-32 20 l10 -35 l-28 -22 l36 -2 z" fill="#FFFFDF" stroke="#340C3D" stroke-width="5" stroke-linejoin="round"/>
+  <text x="200" y="250" text-anchor="middle" font-family="'Trebuchet MS', Arial, sans-serif" font-style="italic" font-weight="700" font-size="74" fill="#340C3D">baú</text>
+  <text x="200" y="302" text-anchor="middle" font-family="'Trebuchet MS', Arial, sans-serif" font-weight="700" font-size="34" letter-spacing="6" fill="#4E3557">MILÊNIO</text>
+</svg>

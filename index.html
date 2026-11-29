@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#340C3D">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css?v=726eff1c6d">
-  <link rel="stylesheet" href="assets/css/pages.css?v=af6ac30070">
+  <link rel="stylesheet" href="assets/css/pages.css?v=3df1a8b3e4">
   <script src="assets/js/a11y.js?v=a8f667936f"></script>
   <script defer src="assets/vendor/supabase-2.117.2.js?v=16aeff365b"></script>
   <script defer src="assets/js/config.js?v=05813c3488"></script>
@@ -28,7 +28,7 @@
   <script defer src="assets/js/vocab.js?v=f23ec81498"></script>
   <script defer src="assets/js/layout.js?v=5ec386271c"></script>
   <script defer src="assets/js/interactions.js?v=966c819aa5"></script>
-  <script defer src="assets/js/render.js?v=4867c2d2a7"></script>
+  <script defer src="assets/js/render.js?v=581367c66e"></script>
   <script defer src="assets/js/pages/home.js?v=59f5887ea9"></script>
 </head>
 <body data-page="home">
@@ -36,7 +36,10 @@
   <main id="conteudo" tabindex="-1">
     <h1 class="visually-hidden">Repeteco — brechós, sebos e antiquários de São Paulo</h1>
     <div class="home-hero">
-      <img src="https://images.unsplash.com/photo-1570975710836-1fe96c2f44a4?auto=format&amp;fit=crop&amp;q=78&amp;w=1280" srcset="https://images.unsplash.com/photo-1570975710836-1fe96c2f44a4?auto=format&amp;fit=crop&amp;q=78&amp;w=640 640w, https://images.unsplash.com/photo-1570975710836-1fe96c2f44a4?auto=format&amp;fit=crop&amp;q=78&amp;w=960 960w, https://images.unsplash.com/photo-1570975710836-1fe96c2f44a4?auto=format&amp;fit=crop&amp;q=78&amp;w=1280 1280w, https://images.unsplash.com/photo-1570975710836-1fe96c2f44a4?auto=format&amp;fit=crop&amp;q=78&amp;w=1600 1600w, https://images.unsplash.com/photo-1570975710836-1fe96c2f44a4?auto=format&amp;fit=crop&amp;q=78&amp;w=2000 2000w" sizes="100vw" alt="Casacos coloridos pendurados em cabides numa arara de brechó" fetchpriority="high" decoding="async" data-fallback>
+      <picture>
+        <source media="(min-aspect-ratio: 23/20)" srcset="assets/img/banner-repeteco-largo-1800.webp 1800w, assets/img/banner-repeteco-largo-2700.webp 2700w, assets/img/banner-repeteco-largo-3600.webp 3600w" sizes="225vw">
+        <img src="assets/img/banner-repeteco-1600.webp" srcset="assets/img/banner-repeteco-800.webp 800w, assets/img/banner-repeteco-1200.webp 1200w, assets/img/banner-repeteco-1600.webp 1600w" sizes="100vw" width="1600" height="458" alt="Repeteco: o nome escrito com letras recortadas em tons de roxo e um mascote no centro, sobre uma colagem colorida de desenhos" fetchpriority="high" decoding="async" data-fallback>
+      </picture>
     </div>
 
     <form class="home-search" action="busca.html" role="search">

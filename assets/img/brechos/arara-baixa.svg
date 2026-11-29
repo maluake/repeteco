@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Arara Baixa — logo do perfil de demonstração">
+  <!-- Logo do perfil de DEMONSTRAÇÃO "Arara Baixa" (brechó fictício do Repeteco). -->
+  <rect width="400" height="400" rx="200" fill="#E8D44D"/>
+  <path d="M92 150 H308" stroke="#340C3D" stroke-width="10" stroke-linecap="round"/>
+  <g fill="none" stroke="#340C3D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M140 150 v18 l-28 26 h56 z"/><path d="M200 150 v18 l-28 26 h56 z"/><path d="M260 150 v18 l-28 26 h56 z"/>
+  </g>
+  <text x="200" y="262" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="56" fill="#340C3D">ARARA</text>
+  <text x="200" y="310" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="40" letter-spacing="8" fill="#340C3D">BAIXA</text>
+</svg>
