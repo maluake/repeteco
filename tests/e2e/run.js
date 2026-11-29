@@ -985,7 +985,7 @@ async function settle(page) {
     await on.context.close();
   });
 
-  await test("feed Pinterest: carrega em lotes ao rolar, sem repetir peça, e avisa o fim", async () => {
+  await test("feed: carrega em lotes ao rolar, sem repetir peça, e avisa o fim", async () => {
     const T = fixtures.tables;
     const backup = T.feed_publicacoes.slice();
     // 60 peças de 3 brechós para exercitar 3 lotes (24 + 24 + 12)
@@ -995,19 +995,19 @@ async function settle(page) {
       const { page, log, context } = await ctx({ width: 1280, height: 800 });
       await page.goto(BASE + "feed.html");
       await settle(page);
-      assert(await page.locator(".pin[data-pin]").count() === 24, "primeiro lote deveria ter 24 peças");
+      assert(await page.locator(".mosaic-item[data-pin]").count() === 24, "primeiro lote deveria ter 24 peças");
       const q1 = log.filter(l => l.path.endsWith("/feed_publicacoes") && l.search.includes("offset")).map(l => l.search);
       assert(q1.some(s => s.includes("order=id.asc") && s.includes("offset=0") && s.includes("limit=24")), `consulta inicial: ${q1}`);
       for (let i = 0; i < 12 && !(await page.isVisible("#feedEnd")); i++) { await page.mouse.wheel(0, 3000); await page.waitForTimeout(350); }
-      const ids = await page.$$eval(".pin[data-pin]", els => els.map(e => e.dataset.pin));
+      const ids = await page.$$eval(".mosaic-item[data-pin]", els => els.map(e => e.dataset.pin));
       assert(ids.length === 60 && new Set(ids).size === 60, `deveria ter 60 peças distintas, veio ${ids.length} (${new Set(ids).size} distintas)`);
       assert(await page.isVisible("#feedEnd"), "mensagem de fim não apareceu");
       assert(/60 peças/.test(await page.textContent("#feedEnd")), "contagem no fim");
-      assert(await page.locator(".pin-skel").count() === 0, "esqueletos deveriam sumir");
+      assert(await page.locator(".mosaic-skel").count() === 0, "esqueletos deveriam sumir");
       const offs = log.filter(l => l.path.endsWith("/feed_publicacoes") && /offset=(24|48)/.test(l.search)).length;
       assert(offs === 2, `deveria buscar os lotes 24 e 48 (buscou ${offs})`);
       // Cartões não se sobrepõem no masonry
-      const overlap = await page.evaluate(() => { const r = [...document.querySelectorAll(".pin[data-pin]")].map(e => e.getBoundingClientRect()); let o = 0; for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) { const a = r[i], b = r[j]; if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) o++; } return o; });
+      const overlap = await page.evaluate(() => { const r = [...document.querySelectorAll(".mosaic-item[data-pin]")].map(e => e.getBoundingClientRect()); let o = 0; for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) { const a = r[i], b = r[j]; if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) o++; } return o; });
       assert(overlap === 0, `${overlap} cartões sobrepostos`);
       // novidades: mais recentes primeiro
       await page.click('[data-lista="novidades"]');
@@ -1021,7 +1021,24 @@ async function settle(page) {
     }
   });
 
-  await test("feed Pinterest: depois de 5 lotes automáticos aparece 'carregar mais' (teclado chega ao rodapé)", async () => {
+  await test("feed: curtir e salvar ficam no canto inferior direito, dentro da foto", async () => {
+    for (const width of [1366, 390]) {
+      const { page, context } = await ctx({ width, height: 900 });
+      await page.goto(BASE + "feed.html");
+      await settle(page);
+      const r = await page.evaluate(() => [...document.querySelectorAll(".mosaic-item[data-pin]")].slice(0, 8).map(item => {
+        const box = item.getBoundingClientRect();
+        const acts = item.querySelector(".mosaic-actions").getBoundingClientRect();
+        return { dentro: acts.left >= box.left && acts.right <= box.right && acts.top >= box.top && acts.bottom <= box.bottom,
+                 direita: box.right - acts.right, baixo: box.bottom - acts.bottom, topo: acts.top - box.top };
+      }));
+      assert(r.length === 8, "deveria haver peças no feed");
+      r.forEach((x, i) => assert(x.dentro && x.direita < 16 && x.baixo < 16 && x.topo > 40, `${width}px, peça ${i}: ${JSON.stringify(x)}`));
+      await context.close();
+    }
+  });
+
+  await test("feed: depois de 5 lotes automáticos aparece 'carregar mais' (teclado chega ao rodapé)", async () => {
     const T = fixtures.tables;
     const backup = T.feed_publicacoes.slice();
     const muitos = Array.from({ length: 200 }, (_, i) => ({ ...backup[i % backup.length], id: `22000000-0000-0000-0000-${String(i + 1).padStart(12, "0")}`, titulo: `Peça ${i + 1}` }));
@@ -1031,10 +1048,10 @@ async function settle(page) {
       await page.goto(BASE + "feed.html");
       await settle(page);
       for (let i = 0; i < 40 && !(await page.isVisible("#feedMoreBtn")); i++) { await page.mouse.wheel(0, 4000); await page.waitForTimeout(250); }
-      const n = await page.locator(".pin[data-pin]").count();
+      const n = await page.locator(".mosaic-item[data-pin]").count();
       assert(await page.isVisible("#feedMoreBtn") && n === 144, `botão deveria aparecer após 6 lotes (24 + 5 automáticos), com 144 peças; veio ${n}`);
       await page.click("#feedMoreBtn");
-      await page.waitForFunction(() => document.querySelectorAll(".pin[data-pin]").length === 168);
+      await page.waitForFunction(() => document.querySelectorAll(".mosaic-item[data-pin]").length === 168);
       await context.close();
     } finally {
       T.feed_publicacoes.splice(0, Infinity, ...backup);

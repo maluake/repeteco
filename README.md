@@ -107,7 +107,7 @@ npm run test:e2e       # CHROMIUM_PATH opcional
 - O GitHub Actions (`.github/workflows/ci.yml`) roda tudo isso a cada push e pull request, inclusive o `test:db` num Postgres 16.
 - `npm run lint` procura erros prováveis no JavaScript (ESLint, sem impor estilo).
 - `test:db` aplica as migrations num banco descartável, com um stub do `auth`/`storage` do Supabase, e verifica 64 cenários de permissão: quem lê, edita, publica, aprova, curte e envia arquivos.
-- O feed (`feed.html`) é um mural no estilo Pinterest: cartões na proporção real de cada foto (masonry em CSS grid, alturas calculadas em `assets/js/pages/feed.js`), lotes de 24 peças carregados ao rolar (rolagem contínua) e, depois de 5 lotes automáticos, um botão "carregar mais" para quem navega pelo teclado conseguir chegar ao rodapé. "todos" mistura os brechós (ordem estável pelo id da peça, sem repetir entre lotes); "novidades" mostra as mais recentes primeiro.
+- O feed (`feed.html`) é um mosaico de fotos de tamanhos variados, com curtir e salvar no canto inferior direito de cada foto; carrega lotes de 24 peças carregados ao rolar (rolagem contínua) e, depois de 5 lotes automáticos, um botão "carregar mais" para quem navega pelo teclado conseguir chegar ao rodapé. "todos" mistura os brechós (ordem estável pelo id da peça, sem repetir entre lotes); "novidades" mostra as mais recentes primeiro.
 - `test:e2e` usa um Supabase simulado que interpreta os filtros PostgREST e confere links, responsividade (375–1920px), axe-core WCAG 2.1 AA e os fluxos principais.
 
 ## Roteiro de verificação manual (Supabase real)
