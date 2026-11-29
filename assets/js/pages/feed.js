@@ -1,5 +1,5 @@
-/* REPETECO — feed no estilo Pinterest (dados de feed_publicacoes)
-   - Cartões na proporção real de cada foto, em colunas (masonry).
+/* REPETECO — feed em mosaico (dados de feed_publicacoes)
+   - Blocos de tamanhos variados; curtir e salvar no canto inferior direito da foto.
    - Rolagem contínua: busca lotes de PAGE peças conforme a pessoa desce.
    - "todos" mistura os brechós (ordem estável pelo id, sem repetir peça
      entre lotes); "novidades" mostra as mais recentes primeiro.
@@ -27,29 +27,6 @@
   let geracao = 0; // descarta respostas de um filtro antigo
   let seen = new Set();
 
-  /* ---------- masonry: cada cartão ocupa linhas de 4px conforme a altura ---------- */
-  const ROW = 4;
-  function gap() { return parseFloat(getComputedStyle(grid).getPropertyValue("--pin-gap")) || 16; }
-  function span(el) {
-    if (!el) return;
-    // A altura vem dos filhos: o próprio cartão estica até o fim das linhas que ocupa.
-    const h = Array.from(el.children).reduce((sum, c) => sum + c.getBoundingClientRect().height, 0);
-    el.style.gridRowEnd = `span ${Math.max(1, Math.ceil((h + gap()) / ROW))}`;
-  }
-  const ro = "ResizeObserver" in window ? new ResizeObserver(entries => entries.forEach(e => span(e.target.closest(".pin")))) : null;
-  function layout(nodes) {
-    nodes.forEach(el => {
-      span(el);
-      if (ro) Array.from(el.children).forEach(c => ro.observe(c));
-      el.querySelectorAll("img").forEach(img => {
-        const ok = () => { el.classList.add("is-loaded"); span(el); };
-        img.complete && img.naturalWidth ? ok() : img.addEventListener("load", ok, { once: true });
-        img.addEventListener("error", () => { el.classList.add("is-loaded"); requestAnimationFrame(() => span(el)); }, { once: true });
-      });
-    });
-  }
-  window.addEventListener("resize", () => R.$$(".pin", grid).forEach(span), { passive: true });
-
   async function loadTabs() {
     const { data, error } = await R.sb.from("feed_publicacoes").select("tipo").not("tipo", "is", null).limit(2000);
     const tipos = error ? [] : [...new Set(data.map(d => d.tipo))].sort((a, b) => R.label("tipos", a).localeCompare(R.label("tipos", b), "pt-BR"));
@@ -74,7 +51,7 @@
       : lista === "salvos" ? ["Você ainda não salvou nenhuma peça.", "Use o marcador nas fotos para guardar as peças que gostar."]
       : lista === "curtidos" ? ["Você ainda não curtiu nenhuma peça.", "Toque no coração das fotos para curtir."]
       : [tipo ? `Ainda não há ${R.label("tipos", tipo).toLowerCase()} publicados.` : "Nenhuma peça publicada ainda.", "Os brechós aprovados publicam peças pelo painel. Enquanto isso, conheça os brechós no mapa."];
-    grid.innerHTML = `<div class="pin-wide">${R.render.state("empty", msg[0], msg[1], `<a class="btn" href="${R.url(lista || tipo ? "feed.html" : "brechos.html")}">${lista || tipo ? "ver todo o feed" : "ver o mapa"}</a>`)}</div>`;
+    grid.innerHTML = `<div class="mosaic-wide">${R.render.state("empty", msg[0], msg[1], `<a class="btn" href="${R.url(lista || tipo ? "feed.html" : "brechos.html")}">${lista || tipo ? "ver todo o feed" : "ver o mapa"}</a>`)}</div>`;
     status.textContent = msg[0];
   }
 
@@ -92,13 +69,11 @@
     loading = true;
     if (reset) {
       offset = 0; done = false; autoLeft = AUTO; seen = new Set();
-      grid.innerHTML = R.render.skeletonPins(10);
+      grid.innerHTML = R.render.skeletonMosaic(10);
       grid.setAttribute("aria-busy", "true");
       more.hidden = true; end.hidden = true;
-      layout(R.$$(".pin", grid));
     } else {
-      grid.insertAdjacentHTML("beforeend", R.render.skeletonPins(6));
-      layout(R.$$(".pin-skel", grid));
+      grid.insertAdjacentHTML("beforeend", R.render.skeletonMosaic(6, offset));
       moreBtn.disabled = true;
       moreBtn.textContent = "carregando…";
     }
@@ -116,7 +91,7 @@
           if (minha !== geracao) return;
           grid.setAttribute("aria-busy", "false");
           const next = encodeURIComponent(`feed.html?lista=${lista}`);
-          grid.innerHTML = `<div class="pin-wide">${R.render.state("empty", `Entre para ver seus ${lista}.`, "Suas peças salvas e curtidas ficam guardadas na sua conta.", `<a class="btn" href="${R.url(`entrar.html?next=${next}`)}">entrar</a>`)}</div>`;
+          grid.innerHTML = `<div class="mosaic-wide">${R.render.state("empty", `Entre para ver seus ${lista}.`, "Suas peças salvas e curtidas ficam guardadas na sua conta.", `<a class="btn" href="${R.url(`entrar.html?next=${next}`)}">entrar</a>`)}</div>`;
           loading = false;
           return;
         }
@@ -126,14 +101,14 @@
     } catch (e) { res = { error: e }; }
     if (minha !== geracao) return; // a pessoa trocou de filtro no meio do caminho
     loading = false;
-    R.$$(".pin-skel", grid).forEach(el => el.remove());
+    R.$$(".mosaic-skel", grid).forEach(el => el.remove());
     grid.setAttribute("aria-busy", "false");
     moreBtn.disabled = false;
     moreBtn.textContent = "carregar mais peças";
 
     if (res.error) {
       console.error("[Repeteco] feed:", res.error);
-      const box = `<div class="pin-wide" data-feed-error>${R.render.state("error", "Não conseguimos carregar o feed.", R.errorMessage(res.error), '<button class="btn" type="button" data-retry>tentar de novo</button>')}</div>`;
+      const box = `<div class="mosaic-wide" data-feed-error>${R.render.state("error", "Não conseguimos carregar o feed.", R.errorMessage(res.error), '<button class="btn" type="button" data-retry>tentar de novo</button>')}</div>`;
       if (reset) grid.innerHTML = box; else { R.$("[data-feed-error]", grid)?.remove(); grid.insertAdjacentHTML("beforeend", box); }
       return;
     }
@@ -141,10 +116,8 @@
     data.forEach(p => seen.add(p.id));
     if (reset && !data.length) { emptyState(); setDone(0); end.hidden = true; return; }
 
-    const first = grid.children.length;
-    const html = data.map((p, i) => R.render.pin(p, { eager: reset && i < 4 })).join("");
+    const html = data.map((p, i) => R.render.mosaic(p, offset + i, { eager: reset && i < 4 })).join("");
     if (reset) grid.innerHTML = html; else grid.insertAdjacentHTML("beforeend", html);
-    layout(Array.from(grid.children).slice(reset ? 0 : first));
     R.interactions.sync(grid);
     offset += res.data.length;
     status.textContent = reset ? `${R.fmt.count(data.length, "peça carregada", "peças carregadas")}.` : `Mais ${data.length} peças carregadas.`;
@@ -154,13 +127,16 @@
     more.hidden = autoLeft > 0 && !!io;
     // Se a tela ainda não encheu (telas altas), busca o próximo lote já.
     if (!more.hidden) return;
-    requestAnimationFrame(() => { if (!done && sentinel.getBoundingClientRect().top < innerHeight + 600) load(false); });
+    // O aviso de "fim da lista por perto" pode ter chegado enquanto este lote
+    // carregava (e foi ignorado); reobservar faz o navegador avisar de novo
+    // com a posição atual, então a rolagem continua mesmo em telas altas.
+    requestAnimationFrame(() => { if (io && !done) { io.unobserve(sentinel); io.observe(sentinel); } });
   }
 
   // Rolagem contínua: quando o fim da lista se aproxima, busca o próximo lote.
   const io = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
     if (entries.some(e => e.isIntersecting) && !loading && !done && autoLeft > 0) load(false);
-  }, { rootMargin: "0px 0px 1200px 0px" }) : null;
+  }, { rootMargin: "0px 0px 600px 0px" }) : null;
 
   function syncUrl() {
     const url = new URL(location.href);
@@ -186,7 +162,7 @@
   });
   grid.addEventListener("click", e => {
     if (!e.target.closest("[data-retry]")) return;
-    const reset = !R.$(".pin:not(.pin-skel)", grid);
+    const reset = !R.$(".mosaic-item[data-pin]", grid);
     R.$("[data-feed-error]", grid)?.remove();
     load(reset);
   });
