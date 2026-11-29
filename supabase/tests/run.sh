@@ -52,5 +52,11 @@ psql -q -d "$DB" -c "insert into public.publicacoes (brecho_id, titulo, imagem_u
 for round in 1 2; do run_as_editor carga/4_catalogo_brechos_y2k.sql; done
 psql -q -v ON_ERROR_STOP=1 -d "$DB" -tc "select count(*) from public.feed_publicacoes where descricao like '%Foto ilustrativa (Unsplash), não do estoque real.'" | grep -q '^ *32$' && echo "== carga 4: 32 peças, sem duplicar"
 psql -q -v ON_ERROR_STOP=1 -d "$DB" -tc "select count(*) from public.brechos_publicos where slug in ('fugaz-vintage','brecho-vertical','enjoei-frei-caneca') and latitude is not null" | grep -q '^ *3$' && echo "== carga 4: 3 brechós públicos no mapa"
+# Carga 6 (brechós de demonstração): roda duas vezes sem duplicar.
+for round in 1 2; do run_as_editor carga/6_brechos_demo_garimpo.sql; done
+psql -q -v ON_ERROR_STOP=1 -d "$DB" -tc "select count(*) from public.feed_publicacoes where descricao like '%Peça de demonstração — foto ilustrativa (Unsplash).'" | grep -q '^ *50$' && echo "== carga 6: 50 peças, sem duplicar"
+psql -q -v ON_ERROR_STOP=1 -d "$DB" -tc "select count(*) from public.brechos_publicos where origem = 'demonstracao' and latitude is not null" | grep -q '^ *5$' && echo "== carga 6: 5 brechós de demonstração no mapa"
+run_as_editor carga/7_remover_brechos_demo.sql
+psql -q -v ON_ERROR_STOP=1 -d "$DB" -tc "select count(*) from public.publicacoes where descricao like '%Peça de demonstração%'" | grep -q '^ *0$' && echo "== remoção da carga 6 ok"
 run_as_editor carga/5_remover_catalogo.sql
 psql -q -v ON_ERROR_STOP=1 -d "$DB" -tc "select count(*) filter (where titulo = 'Peça real') || '/' || count(*) filter (where descricao like '%Foto ilustrativa (Unsplash), não do estoque real.') from public.publicacoes" | grep -q '^ *1/0$' && echo "== remoção da carga 4 preserva a peça real"

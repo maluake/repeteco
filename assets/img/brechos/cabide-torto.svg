@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Cabide Torto — logo do perfil de demonstração">
+  <!-- Logo do perfil de DEMONSTRAÇÃO "Cabide Torto" (brechó fictício do Repeteco). -->
+  <rect width="400" height="400" rx="200" fill="#1f0a24"/>
+  <g transform="rotate(-12 200 170)" fill="none" stroke="#FFFFDF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 96 q22 0 22 20 q0 16 -22 26 l-104 56 h208 l-104 -56"/>
+  </g>
+  <text x="200" y="282" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-weight="700" font-size="52" fill="#FFFFDF">cabide</text>
+  <text x="206" y="330" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-weight="700" font-size="52" fill="#A0CAC6" transform="rotate(-4 206 318)">torto</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Sobe a Barra — logo do perfil de demonstração">
+  <!-- Logo do perfil de DEMONSTRAÇÃO "Sobe a Barra" (brechó fictício do Repeteco). -->
+  <rect width="400" height="400" rx="200" fill="#3b5b86"/>
+  <rect x="40" y="40" width="320" height="320" rx="160" fill="none" stroke="#E8D44D" stroke-width="5" stroke-dasharray="14 10"/>
+  <text x="200" y="196" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="64" fill="#FFFFDF">SOBE</text>
+  <text x="200" y="262" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="40" fill="#E8D44D">A BARRA</text>
+  <path d="M120 290 H280" stroke="#FFFFDF" stroke-width="5" stroke-dasharray="10 8"/>
+</svg>
