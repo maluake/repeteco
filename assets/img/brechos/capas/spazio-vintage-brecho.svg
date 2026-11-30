@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2100 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Spazio Vintage Brechó — capa ilustrativa">
+  <!-- Capa ILUSTRATIVA criada para o Repeteco (não é foto da loja). Gerado por scripts/gerar-identidades.py -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f5a2a"/>
+      <stop offset="1" stop-color="#323a18"/>
+    </linearGradient>
+    <radialGradient id="v" cx=".5" cy=".5" r=".6">
+      <stop offset=".35" stop-color="#323a18" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#323a18" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="2100" height="700" fill="url(#g)"/>
+  <g opacity=".18">
+    <ellipse cx="300" cy="350" rx="30" ry="300" fill="none" stroke="#D9E3B0" stroke-width="4"/>
+    <ellipse cx="300" cy="350" rx="90" ry="300" fill="none" stroke="#D9E3B0" stroke-width="4"/>
+    <ellipse cx="300" cy="350" rx="150" ry="300" fill="none" stroke="#D9E3B0" stroke-width="4"/>
+    <ellipse cx="300" cy="350" rx="210" ry="300" fill="none" stroke="#D9E3B0" stroke-width="4"/>
+    <ellipse cx="300" cy="350" rx="270" ry="300" fill="none" stroke="#D9E3B0" stroke-width="4"/>
+    <path d="M0 110 H600" stroke="#D9E3B0" stroke-width="3"/>
+    <path d="M0 190 H600" stroke="#D9E3B0" stroke-width="3"/>
+    <path d="M0 270 H600" stroke="#D9E3B0" stroke-width="3"/>
+    <path d="M0 350 H600" stroke="#D9E3B0" stroke-width="3"/>
+    <path d="M0 430 H600" stroke="#D9E3B0" stroke-width="3"/>
+    <path d="M0 510 H600" stroke="#D9E3B0" stroke-width="3"/>
+    <path d="M0 590 H600" stroke="#D9E3B0" stroke-width="3"/>
+    <circle cx="300" cy="350" r="300" fill="none" stroke="#D9E3B0" stroke-width="6"/>
+    <ellipse cx="1800" cy="350" rx="30" ry="300" fill="none" stroke="#D9E3B0" stroke-width="4"/>
+    <ellipse cx="1800" cy="350" rx="90" ry="300" fill="none" stroke="#D9E3B0" stroke-width="4"/>
+    <ellipse cx="1800" cy="350" rx="150" ry="300" fill="none" stroke="#D9E3B0" stroke-width="4"/>
+    <ellipse cx="1800" cy="350" rx="210" ry="300" fill="none" stroke="#D9E3B0" stroke-width="4"/>
+    <ellipse cx="1800" cy="350" rx="270" ry="300" fill="none" stroke="#D9E3B0" stroke-width="4"/>
+    <path d="M1500 110 H2100" stroke="#D9E3B0" stroke-width="3"/>
+    <path d="M1500 190 H2100" stroke="#D9E3B0" stroke-width="3"/>
+    <path d="M1500 270 H2100" stroke="#D9E3B0" stroke-width="3"/>
+    <path d="M1500 350 H2100" stroke="#D9E3B0" stroke-width="3"/>
+    <path d="M1500 430 H2100" stroke="#D9E3B0" stroke-width="3"/>
+    <path d="M1500 510 H2100" stroke="#D9E3B0" stroke-width="3"/>
+    <path d="M1500 590 H2100" stroke="#D9E3B0" stroke-width="3"/>
+    <circle cx="1800" cy="350" r="300" fill="none" stroke="#D9E3B0" stroke-width="6"/>
+  </g>
+  <ellipse cx="1050.0" cy="350.0" rx="800" ry="330" fill="url(#v)"/>
+  <text x="1050.0" y="397.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="190" font-style="italic" fill="#FFFFDF">Spazio</text>
+  <path d="M930.0 447.5 H1170.0" stroke="#F2C14E" stroke-width="5"/>
+  <text x="1050.0" y="515.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="48" letter-spacing="18" fill="#F2C14E">VINTAGE</text>
+</svg>

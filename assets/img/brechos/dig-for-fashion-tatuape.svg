@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Dig For Fashion - Tatuapé — identidade ilustrativa (não é o logo oficial)">
+  <!-- Identidade ILUSTRATIVA criada para o Repeteco; não é o logo oficial da loja. Gerado por scripts/gerar-identidades.py -->
+  <rect width="400" height="400" rx="200" fill="#4f5a2a"/>
+  <circle cx="200" cy="200" r="172" fill="none" stroke="#F2C14E" stroke-width="4"/>
+  <circle cx="200" cy="200" r="160" fill="none" stroke="#D9E3B0" stroke-width="1.5" stroke-dasharray="4 7"/>
+  <text x="200" y="208" text-anchor="middle" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="84" font-weight="900" fill="#FFFFDF">DIG</text>
+  <path d="M150 232 H250" stroke="#F2C14E" stroke-width="3"/>
+  <text x="200" y="272" text-anchor="middle" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="25" letter-spacing="6" fill="#F2C14E">FOR FASHION</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Brechó Chique — identidade ilustrativa (não é o logo oficial)">
+  <!-- Identidade ILUSTRATIVA criada para o Repeteco; não é o logo oficial da loja. Gerado por scripts/gerar-identidades.py -->
+  <rect width="400" height="400" rx="200" fill="#6d1f33"/>
+  <circle cx="200" cy="200" r="172" fill="none" stroke="#F7C6A3" stroke-width="4"/>
+  <circle cx="200" cy="200" r="160" fill="none" stroke="#E8D44D" stroke-width="1.5" stroke-dasharray="4 7"/>
+  <text x="200" y="208" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-style="italic" fill="#FFFFDF">Chique</text>
+  <path d="M150 232 H250" stroke="#F7C6A3" stroke-width="3"/>
+  <text x="200" y="272" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" letter-spacing="10" fill="#F7C6A3">BRECHÓ</text>
+</svg>

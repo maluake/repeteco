@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2100 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Peça Rara Brechó - Vila Madalena — capa ilustrativa">
+  <!-- Capa ILUSTRATIVA criada para o Repeteco (não é foto da loja). Gerado por scripts/gerar-identidades.py -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22335c"/>
+      <stop offset="1" stop-color="#141f3a"/>
+    </linearGradient>
+    <radialGradient id="v" cx=".5" cy=".5" r=".6">
+      <stop offset=".35" stop-color="#141f3a" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#141f3a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="2100" height="700" fill="url(#g)"/>
+  <g opacity=".18">
+    <rect x="0" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="90" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="180" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="270" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="360" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="450" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="540" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="630" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="720" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="810" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="900" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="990" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="1080" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="1170" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="1260" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="1350" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="1440" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="1530" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="1620" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="1710" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="1800" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="1890" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="1980" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="2070" y="0" width="45" height="700" fill="#A0CAC6"/>
+    <rect x="0" y="0" width="2100" height="45" fill="#F28C8C"/>
+    <rect x="0" y="90" width="2100" height="45" fill="#F28C8C"/>
+    <rect x="0" y="180" width="2100" height="45" fill="#F28C8C"/>
+    <rect x="0" y="270" width="2100" height="45" fill="#F28C8C"/>
+    <rect x="0" y="360" width="2100" height="45" fill="#F28C8C"/>
+    <rect x="0" y="450" width="2100" height="45" fill="#F28C8C"/>
+    <rect x="0" y="540" width="2100" height="45" fill="#F28C8C"/>
+    <rect x="0" y="630" width="2100" height="45" fill="#F28C8C"/>
+  </g>
+  <ellipse cx="1050.0" cy="350.0" rx="800" ry="330" fill="url(#v)"/>
+  <text x="1050.0" y="397.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="190" font-style="italic" fill="#FFFFDF">Peça Rara</text>
+  <path d="M930.0 447.5 H1170.0" stroke="#F28C8C" stroke-width="5"/>
+  <text x="1050.0" y="515.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="48" letter-spacing="18" fill="#F28C8C">BRECHÓ</text>
+</svg>
