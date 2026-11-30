@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="I Need Brechó — identidade ilustrativa (não é o logo oficial)">
+  <!-- Identidade ILUSTRATIVA criada para o Repeteco; não é o logo oficial da loja. Gerado por scripts/gerar-identidades.py -->
+  <rect width="400" height="400" rx="200" fill="#340C3D"/>
+  <circle cx="200" cy="200" r="172" fill="none" stroke="#E8D44D" stroke-width="4"/>
+  <circle cx="200" cy="200" r="160" fill="none" stroke="#A0CAC6" stroke-width="1.5" stroke-dasharray="4 7"/>
+  <text x="200" y="208" text-anchor="middle" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="900" fill="#FFFFDF">I NEED</text>
+  <path d="M150 232 H250" stroke="#E8D44D" stroke-width="3"/>
+  <text x="200" y="272" text-anchor="middle" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="28" letter-spacing="10" fill="#E8D44D">BRECHÓ</text>
+</svg>

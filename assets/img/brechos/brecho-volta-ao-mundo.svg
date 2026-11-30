@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Brechó Volta ao Mundo — identidade ilustrativa (não é o logo oficial)">
+  <!-- Identidade ILUSTRATIVA criada para o Repeteco; não é o logo oficial da loja. Gerado por scripts/gerar-identidades.py -->
+  <rect width="400" height="400" rx="200" fill="#22335c"/>
+  <circle cx="200" cy="200" r="172" fill="none" stroke="#F28C8C" stroke-width="4"/>
+  <circle cx="200" cy="200" r="160" fill="none" stroke="#A0CAC6" stroke-width="1.5" stroke-dasharray="4 7"/>
+  <text x="200" y="208" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-style="italic" fill="#FFFFDF">Volta</text>
+  <path d="M150 232 H250" stroke="#F28C8C" stroke-width="3"/>
+  <text x="200" y="272" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" letter-spacing="10" fill="#F28C8C">AO MUNDO</text>
+</svg>
