@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Clique Antigo — identidade ilustrativa (não é o logo oficial)">
+  <!-- Identidade ILUSTRATIVA criada para o Repeteco; não é o logo oficial da loja. Gerado por scripts/gerar-identidades.py -->
+  <rect width="400" height="400" rx="200" fill="#2b2b2e"/>
+  <circle cx="200" cy="200" r="172" fill="none" stroke="#E8D44D" stroke-width="4"/>
+  <circle cx="200" cy="200" r="160" fill="none" stroke="#F28C8C" stroke-width="1.5" stroke-dasharray="4 7"/>
+  <text x="200" y="208" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-style="italic" fill="#FFFFDF">Clique</text>
+  <path d="M150 232 H250" stroke="#E8D44D" stroke-width="3"/>
+  <text x="200" y="272" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" letter-spacing="10" fill="#E8D44D">ANTIGO</text>
+</svg>
